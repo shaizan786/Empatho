@@ -1,0 +1,13 @@
+#Python
+.venv/
+__pycache__/
+.idea/
+
+#Node.js
+node_modules/
+
+#Environment Variables
+.env
+
+#Database files
+*.db
