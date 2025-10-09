@@ -1,5 +1,4 @@
 from textblob import TextBlob
-import re
 
 
 class SentimentAnalyzer:

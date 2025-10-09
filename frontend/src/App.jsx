@@ -1,6 +1,26 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Send, Heart, Brain, Book, Phone, TrendingUp, Calendar, Smile, Frown, Meh, AlertCircle, ChevronRight, BarChart3, Activity, Moon, Sun, User, Settings, LogOut, Menu, X } from 'lucide-react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area } from 'recharts';
+import React, {useEffect, useRef, useState} from 'react';
+import {
+    Activity,
+    AlertCircle,
+    BarChart3,
+    Book,
+    Brain,
+    Calendar,
+    ChevronRight,
+    Frown,
+    Heart,
+    Meh,
+    Menu,
+    Moon,
+    Phone,
+    Send,
+    Settings,
+    Smile,
+    Sun,
+    TrendingUp,
+    X
+} from 'lucide-react';
+import {Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis} from 'recharts';
 
 // API Service
 const API_URL = 'http://localhost:8000';
