@@ -1,7 +1,7 @@
-from sqlalchemy import Column, Integer, String, DateTime, Float, Text, ForeignKey
+from datetime import datetime
+from sqlalchemy import Column, Integer, String, DateTime, Float, Text, ForeignKey, Boolean
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
-from datetime import datetime
 
 Base = declarative_base()
 
@@ -17,6 +17,7 @@ class User(Base):
 
     mood_logs = relationship("MoodLog", back_populates="user")
     conversations = relationship("Conversation", back_populates="user")
+    goals = relationship("Goal", back_populates="user")
 
 
 class MoodLog(Base):
@@ -37,7 +38,7 @@ class Conversation(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    session_id = Column(String, index=True)
+    session_id = Column(String, unique=True, index=True)
     timestamp = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="conversations")
@@ -51,7 +52,7 @@ class Message(Base):
     conversation_id = Column(Integer, ForeignKey("conversations.id"))
     role = Column(String)  # user or assistant
     content = Column(Text)
-    sentiment_score = Column(Float)
+    sentiment_score = Column(Float, nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow)
 
     conversation = relationship("Conversation", back_populates="messages")
@@ -63,6 +64,21 @@ class Resource(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String)
     description = Column(Text)
-    category = Column(String)  # article, video, exercise, hotline
+    category = Column(String)  # article, video, hotline, exercise
     url = Column(String)
-    relevance_tags = Column(Text)  # comma-separated tags
+    relevance_tags = Column(String)  # comma-separated tags
+
+
+class Goal(Base):
+    __tablename__ = "goals"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    title = Column(String)
+    category = Column(String)  # wellness, mood, exercise, social
+    target_date = Column(DateTime)
+    progress = Column(Integer, default=0)  # 0-100
+    completed = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="goals")
